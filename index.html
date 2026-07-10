@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chrono Compass · 生物钟罗盘</title>
+<meta name="description" content="A model-driven jet-lag light scheduler. It simulates your circadian pacemaker (Forger–Jewett–Kronauer) and finds the light/dark plan that re-entrains you fastest. Runs entirely in your browser. 用生物钟模型算最快倒时差的光照时间表,纯前端。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="brand">
+      <span class="compass" aria-hidden="true">☉</span>
+      <div>
+        <h1>Chrono&nbsp;Compass <span class="zhname">· 生物钟罗盘</span></h1>
+        <p class="tag" data-i18n="tagline">用生物钟模型,算出最快倒时差的光照时间表。</p>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="seg" id="langSeg"><button data-lang="zh" class="on">中文</button><button data-lang="en">EN</button></div>
+    </div>
+  </header>
+
+  <p class="privacy" data-i18n="privacy">🔒 全部仿真在你的浏览器里完成,无需联网,数据不出本机。</p>
+
+  <main>
+    <section class="card inputs">
+      <h2 data-i18n="yourTrip">你的行程</h2>
+      <div class="row">
+        <span class="lbl" data-i18n="dir">方向</span>
+        <div class="seg" id="dirSeg"><button data-dir="east" class="on" data-i18n="east">向东飞 ✈</button><button data-dir="west" data-i18n="west">✈ 向西飞</button></div>
+      </div>
+      <div class="row">
+        <span class="lbl" data-i18n="zones">跨越时区</span>
+        <input type="range" id="hours" min="1" max="12" step="1" value="8">
+        <b id="hoursOut" class="hoursOut">8 h</b>
+      </div>
+      <p class="assume" data-i18n="assume">假设你到目的地后作息为 23:00 睡、07:00 起(当地时间)。光照时间表按此给出。</p>
+    </section>
+
+    <section class="card hero" id="hero">
+      <p class="hero-strat" id="r-strat">–</p>
+      <div class="hero-main">
+        <span class="hero-kicker" data-i18n="adaptIn">预计</span>
+        <div class="hero-num"><b id="r-days">–</b><span class="unit" data-i18n="daysUnit">天调过来</span></div>
+      </div>
+      <p class="hero-sub" id="r-saved">–</p>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="planTitle">光照计划(目的地时间)</h2>
+      <div class="legend" id="legend"></div>
+      <div class="hourhead" id="hourhead"></div>
+      <div id="plan"></div>
+    </section>
+
+    <section class="card chartbox">
+      <h2 data-i18n="convTitle">生物钟归位进度</h2>
+      <p class="chart-note" data-i18n="convNote">离目标的小时数,越接近 0 越到位。青线 = 按计划,灰线 = 不干预。</p>
+      <div class="legend" id="convLegend"></div>
+      <div id="chart-conv" class="chart"></div>
+    </section>
+
+    <details class="card explain">
+      <summary data-i18n="howTitle">模型、方法与局限(点开)</summary>
+      <div class="explain-body" data-i18n-html="howBody"></div>
+    </details>
+  </main>
+
+  <footer>
+    <span id="modelNote">–</span><br>
+    <span data-i18n="footMade">开源 · MIT 许可 · 数据不出本地</span> ·
+    <a href="https://github.com/DENGYUFAN0/chrono-compass" target="_blank" rel="noopener">GitHub</a>
+    <p class="disclaimer" data-i18n="disclaimer">仅为教育与规划用途,基于群体平均模型,个体差异大;不构成医疗建议。有睡眠障碍或健康问题请咨询医生。</p>
+  </footer>
+</div>
+
+<script src="assets/model.js"></script>
+<script src="assets/schedule.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

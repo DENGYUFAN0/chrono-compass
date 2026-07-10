@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 380" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" role="img" aria-label="chrono-compass banner">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4f1ea"/><stop offset="1" stop-color="#ece7db"/>
+    </linearGradient>
+  </defs>
+  <rect width="1100" height="380" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1098" height="378" fill="none" stroke="#e2ddd0" stroke-width="2"/>
+  <text x="56" y="80" font-family="Georgia,serif" font-size="24" fill="#dd8a1c">☉</text>
+  <text x="54" y="168" font-family="Georgia,serif" font-size="60" font-weight="600" fill="#1b1d24">chrono-compass</text>
+  <text x="58" y="208" font-size="20" fill="#5c6072">Model-driven jet-lag light scheduler</text>
+  <text x="58" y="236" font-size="15" fill="#8a8478">用生物钟模型,算出最快倒时差的光照时间表</text>
+  <g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#227d6e">
+    <rect x="58" y="260" width="104" height="30" rx="15" fill="none" stroke="#bcd6cf"/><text x="110" y="280" text-anchor="middle">In-browser</text>
+    <rect x="172" y="260" width="132" height="30" rx="15" fill="none" stroke="#bcd6cf"/><text x="238" y="280" text-anchor="middle">Circadian model</text>
+    <rect x="314" y="260" width="118" height="30" rx="15" fill="none" stroke="#bcd6cf"/><text x="373" y="280" text-anchor="middle">Biology-gated</text>
+  </g>
+  <g transform="translate(700,70)">
+    <rect width="344" height="240" rx="14" fill="#fffdf8" stroke="#e2ddd0"/>
+    <text x="20" y="30" font-family="ui-monospace,monospace" font-size="11" fill="#8a8478">light plan · destination time</text>
+    <!-- day-by-day light bars: sleep (night), avoid (blue), bright (amber) sliding earlier -->
+    <g>
+      <rect x="20" y="46" width="304" height="18" rx="3" fill="#2c3150"/>
+      <rect x="108" y="46" width="203" height="18" fill="#fbf7ee"/><rect x="185" y="46" width="60" height="18" fill="#8f9bc4"/><rect x="245" y="46" width="52" height="18" fill="#f2b34a"/>
+      <rect x="20" y="70" width="304" height="18" rx="3" fill="#2c3150"/>
+      <rect x="108" y="70" width="203" height="18" fill="#fbf7ee"/><rect x="165" y="70" width="55" height="18" fill="#8f9bc4"/><rect x="220" y="70" width="50" height="18" fill="#f2b34a"/>
+      <rect x="20" y="94" width="304" height="18" rx="3" fill="#2c3150"/>
+      <rect x="108" y="94" width="203" height="18" fill="#fbf7ee"/><rect x="140" y="94" width="52" height="18" fill="#8f9bc4"/><rect x="192" y="94" width="48" height="18" fill="#f2b34a"/>
+      <rect x="20" y="118" width="304" height="18" rx="3" fill="#2c3150"/>
+      <rect x="108" y="118" width="203" height="18" fill="#fbf7ee"/><rect x="120" y="118" width="48" height="18" fill="#8f9bc4"/><rect x="168" y="118" width="46" height="18" fill="#f2b34a"/>
+    </g>
+    <!-- convergence curve -->
+    <text x="20" y="168" font-family="ui-monospace,monospace" font-size="11" fill="#8a8478">clock realigns →</text>
+    <polyline points="20,210 68,196 116,178 164,160 212,150 260,146 308,144" fill="none" stroke="#b7b1a2" stroke-width="2"/>
+    <polyline points="20,210 68,188 116,166 164,152 212,146 260,144 308,144" fill="none" stroke="#227d6e" stroke-width="2.5"/>
+    <circle cx="260" cy="144" r="4" fill="#227d6e" stroke="#fffdf8" stroke-width="2"/>
+  </g>
+  <text x="56" y="352" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#a29a88">github.com/DENGYUFAN0  ·  the compass tools</text>
+</svg>
