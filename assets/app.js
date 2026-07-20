@@ -28,6 +28,8 @@
       dirEastWord: '东', dirWestWord: '西', wordAdvance: '提前', wordDelay: '延后',
       modelNote: '模型:Forger–Jewett–Kronauer 极限环生物钟模型 · 光相位反应曲线(PRC)引导',
       footMade: '开源 · MIT 许可 · 数据不出本地',
+      pageTitle: 'Chrono Compass · 生物钟罗盘',
+      metaDesc: '一个模型驱动的倒时差光照规划器。用 Forger–Jewett–Kronauer 模型仿真你的生物钟,给出让你最快倒时差的光照时间表。完全在浏览器本地运行。',
       disclaimer: '仅为教育与规划用途,基于群体平均模型,个体差异大;不构成医疗建议。有睡眠障碍或健康问题请咨询医生。',
       howBody: '<h4>模型</h4>用 <b>Forger–Jewett–Kronauer(1999)</b> 的极限环振子模型仿真人体生物钟:一个自持振荡(≈24.2h 自由运行周期)+ 一层把光强转成「驱动」的光处理过程。已用生物学事实做门控:自由运行周期、能被 24h 光暗牵引、光相位反应曲线方向(见仓库单测)。<h4>为什么光能倒时差</h4>光对生物钟的作用取决于时机(<b>相位反应曲线</b>):在生物钟低点(≈体温最低、清晨)<b>之后</b>晒光→<b>提前</b>;<b>之前</b>晒光→<b>延后</b>。所以东飞(要提前)晒早光、避晚光;西飞(要延后)晒晚光、避早光。<h4>怎么算的</h4>闭环仿真:每天按当前生物钟低点摆放「晒光/避光」窗口,低点随之移动,窗口第二天再跟着挪。这是 <b>PRC 引导</b>,不是完整最优控制。大跨度东飞时,往「延后」方向绕一圈反而更快——工具会自动识别并推荐。<h4>局限</h4>群体平均模型,个体(时型、年龄、光敏感度)差异大;光强按典型值估计(强光≈户外/灯箱,避光≈墨镜);未纳入褪黑素、进食、运动、既有睡眠债。这是规划工具,不是医疗建议。'
     },
@@ -51,12 +53,14 @@
       dirEastWord: 'east', dirWestWord: 'west', wordAdvance: 'earlier', wordDelay: 'later',
       modelNote: 'Model: Forger–Jewett–Kronauer limit-cycle pacemaker · guided by the light phase-response curve',
       footMade: 'Open source · MIT · data stays local',
+      pageTitle: 'Chrono Compass · Jet-Lag Light Planner',
+      metaDesc: 'A model-driven jet-lag light scheduler. It simulates your circadian pacemaker (Forger–Jewett–Kronauer) and finds the light/dark plan that re-entrains you fastest. Runs entirely in your browser.',
       disclaimer: 'For education and planning only — a population-average model with large individual variation. Not medical advice; see a clinician for sleep or health concerns.',
       howBody: '<h4>The model</h4>It simulates the human circadian pacemaker with the <b>Forger–Jewett–Kronauer (1999)</b> limit-cycle model: a self-sustaining oscillator (~24.2 h free-running period) plus a process that turns light into a "drive". It is gated against known biology — free-running period, entrainment to a 24 h cycle, and the direction of the light phase-response curve (see the repo\'s unit tests).<h4>Why light fixes jet lag</h4>Light\'s effect depends on timing (the <b>phase-response curve</b>): light <b>after</b> the circadian low (≈ temperature minimum, early morning) <b>advances</b> the clock; <b>before</b> it <b>delays</b>. So flying east (advance) → morning light, avoid evening; west (delay) → evening light, avoid morning.<h4>How it computes</h4>A closed loop: each day it places the seek/avoid light windows around the current circadian low, which then moves, so the next day\'s windows follow. This is <b>PRC-guided</b>, not full optimal control. For big eastward jumps, going the "long way" (delay) can be faster — the tool detects this and recommends it.<h4>Limits</h4>A population-average model; individuals (chronotype, age, light sensitivity) vary a lot. Light levels are typical estimates (bright ≈ outdoors/light box, avoid ≈ sunglasses). It omits melatonin, meals, exercise, and prior sleep debt. A planning tool, not medical advice.'
     }
   };
 
-  var DEFAULTS = { dir: 'east', hours: 8, lang: 'zh' };
+  var DEFAULTS = { dir: 'east', hours: 8, lang: 'en' };
   var state = Object.assign({}, DEFAULTS, load());
   function load() { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } }
   function persist() { try { localStorage.setItem(LS, JSON.stringify(state)); } catch (e) {} }
@@ -171,6 +175,11 @@
     $('convLegend').innerHTML = '<span class="lg"><i class="sw line"></i>' + t('legPlan') + '</span><span class="lg"><i class="sw line grey"></i>' + t('legNat') + '</span>';
     $('hourhead').innerHTML = ['00', '06', '12', '18', '24'].map(function (x) { return '<span>' + x + '</span>'; }).join('');
     $('modelNote').textContent = t('modelNote');
+    document.title = t('pageTitle');
+    var metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', t('metaDesc'));
+    var zhname = document.querySelector('.zhname');
+    if (zhname) zhname.style.display = (lang === 'zh') ? '' : 'none';
     render();
   }
 

@@ -1,12 +1,10 @@
-# Chrono Compass · 生物钟罗盘 ☉
+# Chrono Compass ☉
 
 ![chrono-compass — model-driven jet-lag light scheduler](docs/hero.svg)
 
 A **model-driven jet-lag light scheduler**. It simulates your circadian pacemaker with the **Forger–Jewett–Kronauer** limit-cycle model and finds the **light/dark plan that re-entrains you fastest** after a timezone jump — a day-by-day "seek light / avoid light" schedule. It runs entirely in your browser.
 
-> 一个**模型驱动的倒时差光照规划器**。用 **Forger–Jewett–Kronauer** 极限环模型仿真你的生物钟,算出跨时区后**最快调过来的光照时间表**——逐天告诉你何时晒光、何时避光。纯前端运行,数据不出本地。
-
-![no dependencies](https://img.shields.io/badge/dependencies-0-227d6e) ![model](https://img.shields.io/badge/model-Forger–Jewett–Kronauer-3a3f7a) ![tests](https://img.shields.io/badge/tests-biology--gated-dd8a1c) ![bilingual](https://img.shields.io/badge/UI-中文%20%2F%20EN-1b1d24) ![license](https://img.shields.io/badge/license-MIT-b4541f)
+![no dependencies](https://img.shields.io/badge/dependencies-0-227d6e) ![model](https://img.shields.io/badge/model-Forger–Jewett–Kronauer-3a3f7a) ![tests](https://img.shields.io/badge/tests-biology--gated-dd8a1c) ![bilingual](https://img.shields.io/badge/UI-EN%20%2F%20%E4%B8%AD%E6%96%87-1b1d24) ![license](https://img.shields.io/badge/license-MIT-b4541f)
 
 ## Why it's different
 

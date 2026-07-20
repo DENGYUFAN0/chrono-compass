@@ -1,7 +1,7 @@
 {
   "name": "chrono-compass",
   "version": "1.0.0",
-  "description": "Model-driven jet-lag light scheduler — simulates the human circadian pacemaker (Forger–Jewett–Kronauer) and finds a light/dark plan that re-entrains you fastest. Runs in your browser. 用生物钟模型算最快倒时差的光照时间表,纯前端。",
+  "description": "Model-driven jet-lag light scheduler — simulates the human circadian pacemaker (Forger–Jewett–Kronauer) and finds a light/dark plan that re-entrains you fastest. Runs in your browser.",
   "type": "commonjs",
   "scripts": {
     "test": "node --test"
@@ -14,9 +14,7 @@
     "circadian-rhythm",
     "limit-cycle",
     "travel",
-    "sleep",
-    "生物钟",
-    "倒时差"
+    "sleep"
   ],
   "license": "MIT",
   "private": false

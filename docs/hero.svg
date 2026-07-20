@@ -9,7 +9,7 @@
   <text x="56" y="80" font-family="Georgia,serif" font-size="24" fill="#dd8a1c">☉</text>
   <text x="54" y="168" font-family="Georgia,serif" font-size="60" font-weight="600" fill="#1b1d24">chrono-compass</text>
   <text x="58" y="208" font-size="20" fill="#5c6072">Model-driven jet-lag light scheduler</text>
-  <text x="58" y="236" font-size="15" fill="#8a8478">用生物钟模型,算出最快倒时差的光照时间表</text>
+  <text x="58" y="236" font-size="15" fill="#8a8478">A model of your body clock, for the fastest jet-lag light plan</text>
   <g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#227d6e">
     <rect x="58" y="260" width="104" height="30" rx="15" fill="none" stroke="#bcd6cf"/><text x="110" y="280" text-anchor="middle">In-browser</text>
     <rect x="172" y="260" width="132" height="30" rx="15" fill="none" stroke="#bcd6cf"/><text x="238" y="280" text-anchor="middle">Circadian model</text>
